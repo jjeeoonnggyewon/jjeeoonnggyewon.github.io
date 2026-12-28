@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drawing · 정예원</title>
+
+  
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px;
+    background: #fff;
+    color: #222;
+    font-family: Arial, "Apple SD Gothic Neo", sans-serif;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+
+  h1 span {
+    font-weight: 300;
+  }
+
+  header p {
+    margin: 0;
+    color: #777;
+    font-size: 12px;
+  }
+
+  nav {
+    margin-bottom: 35px;
+    font-size: 13px;
+  }
+
+  nav a {
+    color: #888;
+    text-decoration: none;
+    margin-right: 18px;
+  }
+nav a:visited {
+  color: #888;
+}
+
+nav a:hover {
+  color: #222;
+}
+  nav a.active {
+    color: #222;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .artwork img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  @media (max-width: 700px) {
+    body { padding: 18px; }
+
+    header { margin-bottom: 22px; }
+
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+</style>
+
+</head>
+
+<body>
+  <header>
+    <h1>PORTFOLIO <span>정예원</span></h1>
+    <p>Selected works · 2025—2026</p>
+  </header>
+
+  <nav>
+    <a href="index.html">PAINTING</a>
+    <a href="drawing.html" class="active">DRAWING</a>
+  </nav>
+
+  <main class="gallery">
+  </main>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="wissdth=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px;
+      background: #fff;
+      color: #222;
+      font-family: Arial, "Apple SD Gothic Neo", sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+
+    h1 span {
+  font-weight: 300;
+}
+
+    header p {
+      margin: 0;
+      color: #777;
+      font-size: 12px;
+    }
+nav {
+  margin-bottom: 35px;
+  font-size: 13px;
+}
+
+nav a {
+  color: #888;
+  text-decoration: none;
+  margin-right: 18px;
+}
+
+nav a:visited {
+  color: #888;
+}
+
+nav a:hover {
+  color: #222;
+}
+
+nav a.active {
+  color: #222;
+}
+    /* 작품을 격자 형태로 배치하는 영역 */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+  margin: 0 auto;
+    }
+
+    .artwork {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .artwork img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .artwork span {
+      display: block;
+      margin-top: 8px;
+      color: #555;
+      font-size: 12px;
+    }
+
+    /* 작품을 눌렀을 때 나타나는 큰 이미지 창 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: rgba(255, 255, 255, .96);
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox-content {
+      width: min(900px, 100%);
+      max-height: 100%;
+      overflow: auto;
+      text-align: center;
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 72vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .caption {
+      margin-top: 18px;
+      color: #333;
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      border: 0;
+      background: transparent;
+      color: #333;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+.nav-button {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #555;
+  font-size: 38px;
+  font-weight: 300;
+  cursor: pointer;
+  padding: 20px;
+}
+
+.nav-button:hover {
+  color: #000;
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
+
+    
+@media (max-width: 700px) {
+  body { padding: 18px; }
+  header { margin-bottom: 22px; }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .lightbox {
+    padding: 18px 42px;
+  }
+
+  .lightbox img {
+    max-height: 65vh;
+  }
+
+  .close {
+    top: 10px;
+    right: 16px;
+  }
+
+  .nav-button {
+    font-size: 28px;
+    padding: 8px;
+  }
+
+  .prev {
+    left: 2px;
+  }
+
+  .next {
+    right: 2px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PORTFOLIO <span>정예원</span></h1>
+    <p>Selected works · 2025—2026</p>
+  </header>
+
+  <nav>
+  <a href="index.html" class="active">PAINTING</a>
+  <a href="drawing.html">DRAWING</a>
+</nav>
+
+  <main class="gallery">
+    <!-- 이미지 파일은 images 폴더에 넣고, 아래 경로와 작품 정보를 바꾸세요. -->
+    <button class="artwork"
+      data-image="images/work-01.jpg"
+      data-caption="40F(1) 9:12 · 100x80.3cm · 광목에 아크릴, 연필, 숫자스티커 · 2026">
+      <img src="images/work-01.jpg" alt="40F(1) 9:12, 2026">
+      <span>40F(1) 9:12, 2026</span>
+    </button>
+
+    <button class="artwork"
+      data-image="images/work-02.jpg"
+      data-caption="40F(2) 9:12 · 100x80.3cm · 광목에 아크릴, 연필, 숫자스티커 · 2026">
+      <img src="images/work-02.jpg" alt="40F(2) 9:12, 2026">
+      <span>40F(2) 9:12, 2026</span>
+    </button>
+
+    <button class="artwork"
+      data-image="images/work-03.jpg"
+      data-caption="30F(1) 날개 · 90.9x72.7cm · 광목에 아크릴, 연필, 볼펜 · 2026">
+      <img src="images/work-03.jpg" alt="30F(1) 날개, 2026">
+      <span>30F(1) 날개, 2026</span>
+    </button>
+
+    <button class="artwork"
+  data-image="images/work-04.jpg"
+  data-caption="30F(2) 플라이 · 90.9x72.7cm · 광목에 아크릴, 연필 · 2026"">
+  <img src="images/work-04.jpg" alt="30F(2) 플라이, 2026">
+  <span>30F(2) 플라이, 2026</span>
+</button>
+
+<button class="artwork"
+  data-image="images/work-05.jpg"
+  data-caption="20P(1) 꽃잎 · 53x72.7cm · 광목에 아크릴, 연필, 볼펜 · 2026">
+  <img src="images/work-05.jpg" alt="20P(1) 꽃잎, 2026">
+  <span>20P(1) 꽃잎, 2026</span>
+</button>
+
+<button class="artwork"
+  data-image="images/work-06.jpg"
+  data-caption="20P(2) 꽃잎 · 53x72.7cm · 광목에 아크릴, 연필 · 2026">
+  <img src="images/work-06.jpg" alt="20P(2) 꽃잎, 2026">
+  <span>20P(2) 꽃잎, 2026</span>
+</button>
+
+<button class="artwork"
+  data-image="images/work-07.jpg"
+  data-caption="20F 9:12 · 60.6x72.7cm · 광목에 아크릴, 연필 · 2026">
+  <img src="images/work-07.jpg" alt="20F 9:12, 2026">
+  <span>20F 9:12, 2026</span>
+</button>
+
+<button class="artwork"
+  data-image="images/work-08.jpg"
+  data-caption="40S 12:12 · 80.3x80.3cm · 광목에 아크릴, 연필 · 2026">
+  <img src="images/work-08.jpg" alt="40S 12:12, 2026">
+  <span>40S 12:12, 2026</span>
+</button>
+
+  </main>
+
+  
+<section class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="작품 상세 보기">
+  <button class="close" id="close" aria-label="닫기">×</button>
+
+  <button class="nav-button prev" id="prev" aria-label="이전 작품">‹</button>
+
+  <div class="lightbox-content">
+    <img id="large-image" src="" alt="">
+    <div class="caption" id="caption"></div>
+  </div>
+
+  <button class="nav-button next" id="next" aria-label="다음 작품">›</button>
+</section>
+
+
+  
+<script>
+  const artworks = document.querySelectorAll(".artwork");
+  const lightbox = document.querySelector("#lightbox");
+  const largeImage = document.querySelector("#large-image");
+  const caption = document.querySelector("#caption");
+  const closeButton = document.querySelector("#close");
+  const prevButton = document.querySelector("#prev");
+const nextButton = document.querySelector("#next");
+
+  let currentIndex = 0;
+
+  function showArtwork(index) {
+    currentIndex = (index + artworks.length) % artworks.length;
+
+    const artwork = artworks[currentIndex];
+
+    largeImage.src = artwork.dataset.image;
+    largeImage.alt = artwork.querySelector("img").alt;
+    caption.textContent = artwork.dataset.caption;
+    lightbox.classList.add("is-open");
+  }
+
+  artworks.forEach((artwork, index) => {
+    artwork.addEventListener("click", () => {
+      showArtwork(index);
+    });
+  });
+
+  function showNext() {
+    showArtwork(currentIndex + 1);
+  }
+
+  function showPrevious() {
+    showArtwork(currentIndex - 1);
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    largeImage.src = "";
+  }
+
+  closeButton.addEventListener("click", closeLightbox);
+  prevButton.addEventListener("click", showPrevious);
+nextButton.addEventListener("click", showNext);
+
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox.classList.contains("is-open")) return;
+
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowRight") showNext();
+    if (event.key === "ArrowLeft") showPrevious();
+  });
+</script>
+
+</body>
+</html>
