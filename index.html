@@ -1,159 +1,270 @@
+
+
 <!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio</title>
+  <title>Portfolio · Yewon Jeong</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
       padding: 28px;
       background: #fff;
       color: #222;
-      font-family: Arial, "Apple SD Gothic Neo", sans-serif;
+      font-family: "AppleMyungjo", serif;
     }
 
+    /* 상단 작가 이름 */
     header {
-  position: fixed;
-  top: 28px;
-  left: 28px;
-  right: 28px;
-  z-index: 20;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 0;
-  background: #fff;
-}
+      position: fixed;
+      top: 28px;
+      left: 28px;
+      right: 28px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin: 0;
+    }
+
+    .name-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: fit-content;
+    }
 
     h1 {
+      font-family: "AppleMyungjo", serif;
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 0.8;
       margin: 0;
-      font-size: 18px;
-      font-weight: 500;
-      letter-spacing: .04em;
     }
-
-    h1 span {
-  font-weight: 300;
-}
 
     header p {
+      font-family: "AppleMyungjo", serif;
+      font-size: 24px;
+      font-weight: 400;
+      font-synthesis: none;
+      letter-spacing: 0;
+      line-height: 0.8;
       margin: 0;
-      color: #777;
-      font-size: 12px;
+      color: #222;
     }
 
-nav {
-  position: fixed;
-  top: 68px;
-  left: 28px;
-  z-index: 20;
-  margin-bottom: 0;
-  font-size: 13px;
-  background: #fff;
-}
+    /* 상단 메뉴 */
+    nav {
+      position: fixed;
+      top: 28px;
+      right: 28px;
+      left: auto;
+      z-index: 20;
+      margin: 0;
+      font-family: "AppleMyungjo", serif;
+      font-size: 13px;
+      text-align: right;
+      display: flex;
+      justify-content: flex-end;
+      gap: 18px;
+    }
 
-nav a {
-  color: #888;
-  text-decoration: none;
-  margin-right: 18px;
-}
+    nav a {
+      color: #888;
+      text-decoration: none;
+      margin: 0;
+    }
 
-nav a:visited {
-  color: #888;
-}
+    nav a:visited {
+      color: #888;
+    }
 
-nav a:hover {
-  color: #222;
-}
+    nav a:hover,
+    nav a.active {
+      color: #222;
+    }
 
-nav a.active {
-  color: #222;
-}
-    /* 작품을 격자 형태로 배치하는 영역 */
-   .gallery {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  width: 190px;
-  margin-left: auto;
-  margin-top: 110px;
-  padding-bottom: 28px;
+    /* 연도 메뉴 */
+    .year-menu {
+      position: fixed;
+      top: 48px;
+      right: 28px;
+      left: auto;
+      z-index: 20;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      width: auto;
+    }
 
-  height: calc(100vh - 138px);
-  overflow-y: auto;
-  position: relative;
-  z-index: 1;
-}
+    .year-menu button {
+      border: none;
+      appearance: none;
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      margin: 0;
+      color: #888;
+      font-family: "AppleMyungjo", serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+      cursor: pointer;
+    }
+
+    .year-menu button:hover,
+    .year-menu button.active {
+      color: #222;
+    }
+
+    /* 갤러리 */
+    .gallery {
+      width: 100%;
+      max-width: 900px;
+      margin: 125px auto 50px;
+      padding: 0;
+    }
+
+    .year-section {
+      display: none;
+      flex-direction: column;
+      gap: 22px;
+      width: 100%;
+    }
+
+    .year-section.active {
+      display: flex;
+    }
+
+    /* 이미지 줄 */
+    .image-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+      gap: 16px;
+    }
+
+    .image-row.single .artwork {
+      width: 100%;
+    }
+
+    .image-row.pair .artwork {
+      width: calc(50% - 8px);
+    }
+
+    /* 작품 이미지 */
     .artwork {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  gap: 8px;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-align: right;
-  cursor: pointer;
-}
+      display: block;
+      flex: 0 1 auto;
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: center;
+    }
 
-.artwork img {
-  display: block;
-  width: 110px;
-  height: auto;
-  object-fit: contain;
-  background: #fff;
-  flex-shrink: 0;
-}
+    .empty-slot {
+      flex: 0 0 calc(50% - 8px);
+    }
 
-.artwork span {
-  display: block;
-  width: 72px;
-  margin: 0;
-  color: #555;
-  font-size: 10px;
-  text-align: left;
-}
+    .artwork img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
 
-    /* 작품을 눌렀을 때 나타나는 큰 이미지 창 */
-   .lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  background: rgba(255, 255, 255, 0.75);
-}
+    /* 2025년 18·19, 14·15 이미지 */
+    .image-row.equal-height {
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
 
-.lightbox.is-open {
-  display: flex;
-}
+    .image-row.equal-height .artwork {
+      flex: 0 0 auto;
+      width: auto;
+    }
 
-.lightbox img {
-  display: block;
-  max-width: 96vw;
-  max-height: 85vh;
-  width: auto;
-  height: auto;
-  margin: 0 auto;
-  object-fit: contain;
-  cursor: zoom-in;
-  transition: transform 0.2s ease;
-}
+    .image-row.equal-height .artwork img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* 작은 이미지 아래 제목 */
+    .artwork-title {
+      display: block;
+      margin-top: 9px;
+      color: #555;
+      font-family: "AppleMyungjo", serif;
+      font-size: 12px;
+      font-weight: 400;
+      text-align: center;
+    }
+
+    /* 6번째 줄과 7번째 줄 사이 추가 간격 */
+    .image-row.after-space {
+      margin-bottom: 35px;
+    }
+
+    /* 라이트박스 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 60px;
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 90vw;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      margin: 0;
+      object-fit: contain;
+    }
 
     .caption {
-      margin-top: 18px;
-      color: #333;
-      font-size: 13px;
-      line-height: 1.7;
+      width: 100%;
+      margin: 0;
+      color: #fff;
+      font-family: "AppleMyungjo", serif;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
       white-space: pre-line;
+      font-weight: 400;
     }
 
     .close {
@@ -162,331 +273,570 @@ nav a.active {
       right: 24px;
       border: 0;
       background: transparent;
-      color: #333;
+      color: #fff;
       font-size: 28px;
       cursor: pointer;
     }
 
-.nav-button {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 0;
-  background: transparent;
-  color: #555;
-  font-size: 38px;
-  font-weight: 300;
-  cursor: pointer;
-  padding: 20px;
-}
+    .nav-button {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 38px;
+      font-weight: 300;
+      cursor: pointer;
+      padding: 20px;
+    }
 
-.nav-button:hover {
-  color: #000;
-}
+    .nav-button:hover {
+      color: #ccc;
+    }
 
-.prev {
-  left: 20px;
-}
+    .prev {
+      left: 20px;
+    }
 
-.next {
-  right: 20px;
-}
+    .next {
+      right: 20px;
+    }
 
-    
-@media (max-width: 700px) {
-  body { padding: 18px; }
-  header { margin-bottom: 22px; }
+    /* 모바일 */
+    @media (max-width: 700px) {
+      body {
+        padding: 18px;
+      }
 
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
+      header {
+        top: 18px;
+        left: 18px;
+        right: 18px;
+      }
 
-  .lightbox {
-    padding: 18px 42px;
-  }
+      nav {
+        top: 18px;
+        right: 18px;
+        gap: 12px;
+      }
 
-  .lightbox img {
-    max-height: 65vh;
-  }
+      .year-menu {
+        top: 40px;
+        right: 18px;
+      }
 
-  .close {
-    top: 10px;
-    right: 16px;
-  }
+      .gallery {
+        width: 100%;
+        margin-top: 100px;
+      }
 
-  .nav-button {
-    font-size: 28px;
-    padding: 8px;
-  }
+      .year-section {
+        gap: 16px;
+      }
 
-  .prev {
-    left: 2px;
-  }
+      .image-row {
+        gap: 10px;
+      }
 
-  .next {
-    right: 2px;
-  }
-}
-.painting-viewer {
-  position: fixed;
-  left: 28px;
-  top: 125px;
-  bottom: 28px;
-  width: calc(100vw - 240px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
+      .image-row.pair .artwork {
+        width: calc(50% - 5px);
+      }
 
-.painting-viewer img {
-  display: block;
-  max-width: 100%;
-  max-height: 80vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
+      .empty-slot {
+        flex: 0 0 calc(50% - 5px);
+      }
 
-#main-caption {
-  margin-top: 12px;
-  color: #555;
-  font-size: 12px;
-  text-align: center;
-}
+      .artwork-title {
+        font-size: 10px;
+        margin-top: 7px;
+      }
+
+      .image-row.after-space {
+        margin-bottom: 24px;
+      }
+
+      .lightbox {
+        padding: 18px 38px;
+      }
+
+      .lightbox img {
+        max-width: 100%;
+        max-height: 68vh;
+      }
+
+      .caption {
+        font-size: 10px;
+        margin-top: 5px;
+        line-height: 0.7;
+      }
+
+      .close {
+        top: 10px;
+        right: 16px;
+      }
+
+      .nav-button {
+        font-size: 28px;
+        padding: 8px;
+      }
+
+      .prev {
+        left: 2px;
+      }
+
+      .next {
+        right: 2px;
+      }
+    }
   </style>
-  
 </head>
+
 <body>
+
   <header>
-    <h1>PORTFOLIO <span>정예원</span></h1>
-    <p>Yewon Jeong</p>
+    <div class="name-box">
+      <h1>예원 정</h1>
+      <p>Yewon Jeong</p>
+    </div>
   </header>
 
   <nav>
-  <a href="index.html" class="active">PAINTING</a>
-  <a href="drawing.html">DRAWING</a>
-</nav>
+    <a href="index.html" class="active">PAINTING</a>
+    <a href="drawing.html">DRAWING</a>
+  </nav>
 
-<div class="painting-viewer">
-  <img id="main-image" src="images/work-01.jpg" alt="">
-  <div id="main-caption"></div>
-</div>
+  <div class="year-menu">
+    <button class="active" data-year="2026">2026</button>
+    <button data-year="2025">2025</button>
+  </div>
 
   <main class="gallery">
-    <!-- 이미지 파일은 images 폴더에 넣고, 아래 경로와 작품 정보를 바꾸세요. -->
-    <button class="artwork"
-      data-image="images/work-01-large.jpg"
-      data-caption="40F(1) 9:12 · 2026 · 광목에 아크릴, 연필, 숫자스티커 · 100x80.3cm">
-      <img src="images/work-01.jpg" alt="40F(1) 9:12, 2026">
-      <span>40F(1) 9:12</span>
-    </button>
 
-    <button class="artwork"
-      data-image="images/work-02-large.jpg"
-      data-caption="40F(2) 9:12 · 2026· 광목에 아크릴, 연필, 숫자스티커 · 100x80.3cm">
-      <img src="images/work-02.jpg" alt="40F(2) 9:12, 2026">
-      <span>40F(2) 9:12</span>
-    </button>
+    <!-- 2026 -->
+    <section class="year-section active" id="year-2026">
 
-    <button class="artwork"
-      data-image="images/work-03-large.jpg"
-      data-caption="30F(1) 날개 · 2026· 광목에 아크릴, 연필, 볼펜 · 90.9x72.7cm ">
-      <img src="images/work-03.jpg" alt="30F(1) 날개, 2026">
-      <span>30F(1) 날개</span>
-    </button>
+      <!-- 1번째 줄: 01-large -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-01-large.jpg" alt="40F(1) 9:12">
+        </button>
+      </div>
 
-    <button class="artwork"
-  data-image="images/work-04-large.jpg"
-  data-caption="30F(2) 플라이 · 2026 · 광목에 아크릴, 연필 · 90.9x72.7cm">
-  <img src="images/work-04.jpg" alt="30F(2) 플라이, 2026">
-  <span>30F(2) 플라이</span>
-</button>
+      <!-- 2번째 줄: 02-large -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-02-large.jpg" alt="40F(2) 9:12">
+        </button>
+      </div>
 
-<button class="artwork"
-  data-image="images/work-05.jpg"
-  data-caption="20P(1) 꽃잎 · 2026 · 광목에 아크릴, 연필, 볼펜 · 53x72.7cm">
-  <img src="images/work-05.jpg" alt="20P(1) 꽃잎, 2026">
-  <span>20P(1) 꽃잎</span>
-</button>
+      <!-- 3번째 줄: 01, 02 -->
+      <div class="image-row pair">
+        <button class="artwork"
+          data-title="40F(1) 9:12"
+          data-caption="2026 광목에 아크릴, 연필, 숫자스티커 100x80.3cm">
+          <img src="images/work-01.jpg" alt="40F(1) 9:12">
+          <span class="artwork-title">40F(1) 9:12</span>
+        </button>
 
-<button class="artwork"
-  data-image="images/work-06.jpg"
-  data-caption="20P(2) 꽃잎 · 2026 · 광목에 아크릴, 연필 · 53x72.7cm">
-  <img src="images/work-06.jpg" alt="20P(2) 꽃잎, 2026">
-  <span>20P(2) 꽃잎</span>
-</button>
+        <button class="artwork"
+          data-title="40F(2) 9:12"
+          data-caption="2026 광목에 아크릴, 연필, 숫자스티커 100x80.3cm">
+          <img src="images/work-02.jpg" alt="40F(2) 9:12">
+          <span class="artwork-title">40F(2) 9:12</span>
+        </button>
+      </div>
 
-<button class="artwork"
-  data-image="images/work-07.jpg"
-  data-caption="20F 9:12· 2026 · 광목에 아크릴, 연필 · 60.6x72.7cm">
-  <img src="images/work-07.jpg" alt="20F 9:12, 2026">
-  <span>20F 9:12</span>
-</button>
+      <!-- 4번째 줄: 03-large -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-03-large.jpg" alt="30F(1) 날개">
+        </button>
+      </div>
 
-<button class="artwork"
-  data-image="images/work-08-large.jpg"
-  data-caption="40S 12:12 · 2026 · 광목에 아크릴, 연필 · 80.3x80.3cm">
-  <img src="images/work-08.jpg" alt="40S 12:12, 2026">
-  <span>40S 12:12</span>
-</button>
+      <!-- 5번째 줄: 04-large -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-04-large.jpg" alt="30F(2) 플라이">
+        </button>
+      </div>
+
+      <!-- 6번째 줄: 03, 04 -->
+      <div class="image-row pair after-space">
+        <button class="artwork"
+          data-title="30F(1) 날개"
+          data-caption="2026 광목에 아크릴, 연필, 볼펜 90.9x72.7cm">
+          <img src="images/work-03.jpg" alt="30F(1) 날개">
+          <span class="artwork-title">30F(1) 날개</span>
+        </button>
+
+        <button class="artwork"
+          data-title="30F(2) 플라이"
+          data-caption="2026 광목에 아크릴, 연필 90.9x72.7cm">
+          <img src="images/work-04.jpg" alt="30F(2) 플라이">
+          <span class="artwork-title">30F(2) 플라이</span>
+        </button>
+      </div>
+
+      <!-- 7번째 줄: 05, 06 -->
+      <div class="image-row pair">
+        <button class="artwork"
+          data-title="20P(1) 꽃잎"
+          data-caption="2026 광목에 아크릴, 연필, 볼펜 53x72.7cm">
+          <img src="images/work-05.jpg" alt="20P(1) 꽃잎">
+          <span class="artwork-title">20P(1) 꽃잎</span>
+        </button>
+
+        <button class="artwork"
+          data-title="20P(2) 꽃잎"
+          data-caption="2026 광목에 아크릴, 연필 53x72.7cm">
+          <img src="images/work-06.jpg" alt="20P(2) 꽃잎">
+          <span class="artwork-title">20P(2) 꽃잎</span>
+        </button>
+      </div>
+
+      <!-- 8번째 줄: 07 -->
+      <div class="image-row single">
+        <button class="artwork"
+          data-title="20F 9:12"
+          data-caption="2026 광목에 아크릴, 연필 60.6x72.7cm">
+          <img src="images/work-07.jpg" alt="20F 9:12">
+          <span class="artwork-title">20F 9:12</span>
+        </button>
+      </div>
+
+      <!-- 9번째 줄: 08-large -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-08-large.jpg" alt="40S 12:12">
+        </button>
+      </div>
+
+      <!-- 10번째 줄: 08 -->
+      <div class="image-row single">
+        <button class="artwork"
+          data-title="40S 12:12"
+          data-caption="2026 광목에 아크릴, 연필 80.3x80.3cm">
+          <img src="images/work-08.jpg" alt="40S 12:12">
+          <span class="artwork-title">40S 12:12</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 2025 -->
+    <section class="year-section" id="year-2025">
+
+      <!-- 1번째 줄: 09 -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-09.jpg" alt="09">
+        </button>
+      </div>
+
+      <!-- 2번째 줄: 09-detail -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-09-detail.jpg" alt="09 detail">
+        </button>
+      </div>
+
+      <!-- 3번째 줄: 11-large -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-11-large.jpg" alt="11 large">
+        </button>
+      </div>
+
+      <!-- 4번째 줄: 10-large -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-10-large.jpg" alt="10 large">
+        </button>
+      </div>
+
+      <!-- 5번째 줄: 10, 11 -->
+      <div class="image-row pair">
+        <button class="artwork" data-caption="">
+          <img src="images/work-10.jpg" alt="10">
+        </button>
+
+        <button class="artwork" data-caption="">
+          <img src="images/work-11.jpg" alt="11">
+        </button>
+      </div>
+
+      <!-- 6번째 줄: 12 -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-12.jpg" alt="12">
+        </button>
+      </div>
+
+    
+
+      <!-- 8번째 줄: 13 -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-13.jpg" alt="13">
+        </button>
+      </div>
+
+      <!-- 9번째 줄: 14, 15 -->
+      <div class="image-row pair equal-height">
+        <button class="artwork" data-caption="">
+          <img src="images/work-14.jpg" alt="14">
+        </button>
+
+        <button class="artwork" data-caption="">
+          <img src="images/work-15.jpg" alt="15">
+        </button>
+      </div>
+
+      <!-- 10번째 줄: 16 (15 아래 오른쪽) -->
+      <div class="image-row pair">
+        <div class="empty-slot"></div>
+
+        <button class="artwork" data-caption="">
+          <img src="images/work-16.jpg" alt="16">
+        </button>
+      </div>
+
+      <!-- 11번째 줄: 16-large -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-16-large.jpg" alt="16 large">
+        </button>
+      </div>
+
+      <!-- 12번째 줄: 17 -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-17.jpg" alt="17">
+        </button>
+      </div>
+
+      <!-- 13번째 줄: 17-detail -->
+      <div class="image-row single">
+        <button class="artwork" data-caption="">
+          <img src="images/work-17-detail.jpg" alt="17 detail">
+        </button>
+      </div>
+
+      <!-- 7번째 줄: 18, 19 -->
+      <div class="image-row pair equal-height">
+        <button class="artwork" data-caption="">
+          <img src="images/work-18.jpg" alt="18">
+        </button>
+
+        <button class="artwork" data-caption="">
+          <img src="images/work-19.jpg" alt="19">
+        </button>
+      </div>
+
+    </section>
 
   </main>
 
-  
-<section class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="작품 상세 보기">
-  <button class="close" id="close" aria-label="닫기">×</button>
+  <!-- 라이트박스 -->
+  <section class="lightbox" id="lightbox"
+    aria-modal="true" role="dialog" aria-label="작품 상세 보기">
 
-  <button class="nav-button prev" id="prev" aria-label="이전 작품">‹</button>
+    <button class="close" id="close" aria-label="닫기">×</button>
 
-  <div class="lightbox-content">
-    <img id="large-image" src="" alt="">
-    <div class="caption" id="caption"></div>
-  </div>
+    <button class="nav-button prev" id="prev" aria-label="이전 작품">‹</button>
 
-  <button class="nav-button next" id="next" aria-label="다음 작품">›</button>
-</section>
+    <div class="lightbox-content">
+      <img id="large-image" src="" alt="">
+      <div class="caption" id="caption"></div>
+    </div>
 
+    <button class="nav-button next" id="next" aria-label="다음 작품">›</button>
 
-  
+  </section>
 
-<script>
-  
+  <script>
+    const yearButtons = document.querySelectorAll(".year-menu button");
+    const yearSections = document.querySelectorAll(".year-section");
 
-const artworks = document.querySelectorAll(".artwork");
-const mainImage = document.querySelector("#main-image");
-const mainCaption = document.querySelector("#main-caption");
+    let currentYear = "2026";
+    let artworks = [];
+    let currentIndex = 0;
 
-const lightbox = document.querySelector("#lightbox");
-const largeImage = document.querySelector("#large-image");
-const caption = document.querySelector("#caption");
-const closeButton = document.querySelector("#close");
-const prevButton = document.querySelector("#prev");
-const nextButton = document.querySelector("#next");
+    const lightbox = document.querySelector("#lightbox");
+    const largeImage = document.querySelector("#large-image");
+    const caption = document.querySelector("#caption");
 
-let currentIndex = 0;
+    const closeButton = document.querySelector("#close");
+    const prevButton = document.querySelector("#prev");
+    const nextButton = document.querySelector("#next");
 
+    // 연도별 작품 이미지 목록
+    function setYear(year) {
+      currentYear = year;
 
-// 작품 선택
-function showArtwork(index) {
-  currentIndex = index;
+      yearButtons.forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.year === year
+        );
+      });
 
-  const artwork = artworks[index];
+      yearSections.forEach(section => {
+        section.classList.toggle(
+          "active",
+          section.id === "year-" + year
+        );
+      });
 
-  mainImage.src = artwork.dataset.image;
-  mainImage.alt = artwork.querySelector("img").alt;
-  mainCaption.textContent = artwork.dataset.caption;
+      const activeSection = document.querySelector("#year-" + year);
 
-  artworks.forEach(item => {
-    item.classList.remove("is-selected");
+      artworks = Array.from(
+        activeSection.querySelectorAll(".artwork")
+      );
+    }
+
+    // 라이트박스 이미지 표시
+    function showLightboxArtwork(index) {
+      if (!artworks.length) return;
+
+      currentIndex = (index + artworks.length) % artworks.length;
+
+      const artwork = artworks[currentIndex];
+      const image = artwork.querySelector("img");
+
+      largeImage.src = image.src;
+      largeImage.alt = image.alt;
+
+      const title = artwork.dataset.title || "";
+      const info = artwork.dataset.caption || "";
+
+      const captionText = [title, info]
+        .filter(Boolean)
+        .join(" ");
+
+      caption.textContent = captionText;
+      caption.style.display = captionText ? "block" : "none";
+    }
+
+    // 이미지 클릭 시 라이트박스 열기
+    document.querySelectorAll(".year-section").forEach(section => {
+      section.querySelectorAll(".artwork").forEach(artwork => {
+        artwork.addEventListener("click", () => {
+          const index = artworks.indexOf(artwork);
+
+          if (index === -1) return;
+
+          showLightboxArtwork(index);
+          lightbox.classList.add("is-open");
+        });
+      });
+    });
+
+    // 라이트박스 닫기
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    // 바깥 여백 클릭
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    // 이전 이미지
+    prevButton.addEventListener("click", () => {
+      showLightboxArtwork(currentIndex - 1);
+    });
+
+    // 다음 이미지
+    nextButton.addEventListener("click", () => {
+      showLightboxArtwork(currentIndex + 1);
+    });
+
+    // 연도 메뉴 클릭
+    yearButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        closeLightbox();
+        setYear(button.dataset.year);
+      });
+    });
+
+    // 키보드 조작
+    document.addEventListener("keydown", event => {
+      if (!lightbox.classList.contains("is-open")) return;
+
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+
+      if (event.key === "ArrowLeft") {
+        showLightboxArtwork(currentIndex - 1);
+      }
+
+      if (event.key === "ArrowRight") {
+        showLightboxArtwork(currentIndex + 1);
+      }
+    });
+
+    // 두 이미지의 높이를 같게 하고 갤러리 가로폭에 맞추기
+    function resizeEqualHeightRows() {
+  document.querySelectorAll(".image-row.equal-height").forEach(row => {
+    const images = Array.from(row.querySelectorAll(".artwork img"));
+
+    if (images.length !== 2) return;
+    if (!images.every(img => img.naturalWidth && img.naturalHeight)) return;
+
+    const gap = parseFloat(getComputedStyle(row).gap) || 0;
+    const availableWidth = row.clientWidth - gap;
+
+    if (availableWidth <= 0) return;
+
+    const ratio1 = images[0].naturalWidth / images[0].naturalHeight;
+    const ratio2 = images[1].naturalWidth / images[1].naturalHeight;
+
+    const height = availableWidth / (ratio1 + ratio2);
+    const widths = [height * ratio1, height * ratio2];
+
+    images.forEach((img, index) => {
+      img.style.width = widths[index] + "px";
+      img.style.height = height + "px";
+      img.parentElement.style.width = widths[index] + "px";
+      img.parentElement.style.flex = "0 0 " + widths[index] + "px";
+    });
+
+    // 14번·15번 줄을 기준으로 16번 위치와 크기 조정
+    if (row.querySelector('img[src*="work-14.jpg"]')) {
+      const row16 = document.querySelector("#year-2025 .image-row.pair .empty-slot");
+
+      if (row16) {
+        const row16Container = row16.parentElement;
+        const artwork16 = row16Container.querySelector(".artwork");
+
+        row16.style.flex = "0 0 " + widths[0] + "px";
+        artwork16.style.flex = "0 0 " + widths[1] + "px";
+        artwork16.style.width = widths[1] + "px";
+      }
+    }
   });
-
-  artwork.classList.add("is-selected");
 }
+    // 이미지가 모두 로드된 후 계산
+    document.querySelectorAll(".image-row.equal-height img").forEach(img => {
+      if (img.complete) {
+        resizeEqualHeightRows();
+      } else {
+        img.addEventListener("load", resizeEqualHeightRows, { once: true });
+      }
+    });
 
-artworks.forEach((artwork, index) => {
-  artwork.addEventListener("click", () => {
-    showArtwork(index);
-  });
-});
+    window.addEventListener("resize", resizeEqualHeightRows);
 
-
-// 라이트박스 열기
-function openLightbox() {
-  
-  const artwork = artworks[currentIndex];
-
-  largeImage.src = artwork.querySelector("img").src;
-  largeImage.alt = artwork.querySelector("img").alt;
-  caption.textContent = artwork.dataset.caption;
-
-  lightbox.classList.add("is-open");
-}
-
-function changeLightboxArtwork(index) {
-  currentIndex = index;
-
-  const artwork = artworks[index];
-
-  // 라이트박스 안의 작품만 변경
-  largeImage.src = artwork.querySelector("img").src;
-  largeImage.alt = artwork.querySelector("img").alt;
-  caption.textContent = artwork.dataset.caption;
-
-  // 오른쪽 목록의 선택 표시만 변경
-  artworks.forEach(item => {
-    item.classList.remove("is-selected");
-  });
-
-  artwork.classList.add("is-selected");
-}
-
-
-
-// 라이트박스 닫기
-function closeLightbox() {
-  lightbox.classList.remove("is-open");
-  showArtwork(currentIndex);
-}
-
-
-// 왼쪽 큰 이미지 클릭
-mainImage.addEventListener("click", openLightbox);
-
-
-// 닫기 버튼
-closeButton.addEventListener("click", closeLightbox);
-
-
-// 바깥 여백 클릭
-lightbox.addEventListener("click", event => {
-  if (event.target === lightbox) {
-    closeLightbox();
-  }
-});
-
-
- // 이전 작품
-prevButton.addEventListener("click", () => {
-  const index = (currentIndex - 1 + artworks.length) % artworks.length;
-  changeLightboxArtwork(index);
-});
-
-
-// 다음 작품
-nextButton.addEventListener("click", () => {
-  const index = (currentIndex + 1) % artworks.length;
-  changeLightboxArtwork(index);
-});
-
-
-// 키보드 조작
-document.addEventListener("keydown", event => {
-  if (!lightbox.classList.contains("is-open")) return;
-
-  if (event.key === "Escape") {
-    closeLightbox();
-  }
-
-  if (event.key === "ArrowLeft") {
-    prevButton.click();
-  }
-
-  if (event.key === "ArrowRight") {
-    nextButton.click();
-  }
-});
-
-
-// 마우스 커서
-mainImage.style.cursor = "pointer";
-
-
-// 첫 작품 표시
-showArtwork(0);
-
-</script>
+    // 첫 화면
+    setYear("2026");
+  </script>
 
 </body>
 </html>

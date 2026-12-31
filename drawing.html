@@ -212,8 +212,9 @@ nav a.active {
 }
 .lightbox-content {
   display: flex;
-  align-items: flex-end;
-  gap: 16px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   max-width: calc(100vw - 120px);
 }
 
@@ -225,14 +226,16 @@ nav a.active {
 
 #lightbox-info {
   display: flex;
-  flex-direction: column;
-  text-align: left;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
   white-space: nowrap;
   color: #fff;
   background: none;
   font-size: 12px;
   line-height: 1.6;
-  padding-bottom: 0;
+  padding: 0;
 }
 /* 2025년 드로잉 */
 
@@ -280,108 +283,112 @@ body {
 </div>
   
   <main>
-  <section class="year-section" id="year-2026">
-    <div class="gallery">
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-01.jpg" alt=""
-     data-date="26.03.13"
-     data-size="A4 (29.7 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-02.jpg" alt=""
-    data-date="26.03.16"
-     data-size="A4 (29.7 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-03.jpg" alt=""
-    data-date="26.03.16"
-     data-size="A4 (29.7 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-04.jpg" alt=""
-    data-date="26.03.17"
-     data-size="A4 (21 x 29.7cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-05.jpg" alt=""
-    data-date="26.03.20"
-     data-size="A4 (21 x 29.7cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-06.jpg" alt=""
-    data-date="26.03.19"
-     data-size="A4 (21 x 29.7cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-07.jpg" alt=""
-    data-date="26.05.01"
-     data-size="A4 (21 x 29.7cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-08.jpg" alt=""
-    data-date="26.04.07"
-     data-size="A4 (21 x 29.7cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-09.jpg" alt=""
-    data-date="26.04.14"
-     data-size="A4 (21 x 29.7cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-10.jpg" alt=""
-    data-date="26.06.08"
-     data-size="A4 (21 x 29.7cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-15.jpg" alt=""
-    data-date="26.07.15"
-     data-size="A4 (29.7 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-11.jpg" alt=""
-    data-date="26.08.20"
-     data-size="A4 (29.7 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-14.jpg" alt=""
-    data-date="26.08.24"
-     data-size="A4 (29.7 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-12.jpg" alt=""
-    data-date="26.09.07"
-     data-size="A4 (9.7 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-13.jpg" alt=""
-    data-date="26.09.12"
-     data-size="A4 (29.7 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-16.jpg" alt=""
-    data-date="26.11.30"
-     data-size="A5 (14.8 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-17.jpg" alt=""
-    data-date="26.12.05"
-     data-size="A5 (21 x 14.8cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-18.jpg" alt=""
-    data-date="26.12.08"
-     data-size="A5 (14.8 x 21cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-19.jpg" alt=""
-    data-date="26.12.16"
-     data-size="A5 (21 x 14.8cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-20.jpg" alt=""
-     data-date="26.12.16"
-     data-size="A5 (21 x 14.8cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-21.jpg" alt=""
-    data-date="26.12.17"
-     data-size="색종이 (15 x 15cm)"></div>
-  <div class="artwork"><img src="images/drawings/2026/drawing-2026-22.jpg" alt=""
-     data-date="26.12.22"
-     data-size="A5 (21 x 14.8cm)"></div>
-</div>
-  </section>
+  
+<section class="year-section" id="year-2026">
+  <div class="gallery">
+    <div class="artwork" data-date="26.03.13" data-size="A4(29.7 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-01.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.03.16" data-size="A4(29.7 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-02.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.03.16" data-size="A4(29.7 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-03.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.03.17" data-size="A4(21 x 29.7cm)">
+      <img src="images/drawings/2026/drawing-2026-04.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.03.20" data-size="A4(21 x 29.7cm)">
+      <img src="images/drawings/2026/drawing-2026-05.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.03.19" data-size="A4(21 x 29.7cm)">
+      <img src="images/drawings/2026/drawing-2026-06.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.05.01" data-size="A4(21 x 29.7cm)">
+      <img src="images/drawings/2026/drawing-2026-07.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.04.07" data-size="A4(21 x 29.7cm)">
+      <img src="images/drawings/2026/drawing-2026-08.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.04.14" data-size="A4(21 x 29.7cm)">
+      <img src="images/drawings/2026/drawing-2026-09.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.06.08" data-size="A4(21 x 29.7cm)">
+      <img src="images/drawings/2026/drawing-2026-10.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.07.15" data-size="A4(29.7 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-15.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.08.20" data-size="A4(29.7 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-11.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.08.24" data-size="A4(29.7 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-14.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.09.07" data-size="A4(9.7 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-12.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.09.12" data-size="A4(29.7 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-13.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.11.30" data-size="A5(14.8 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-16.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.12.05" data-size="A5(21 x 14.8cm)">
+      <img src="images/drawings/2026/drawing-2026-17.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.12.08" data-size="A5(14.8 x 21cm)">
+      <img src="images/drawings/2026/drawing-2026-18.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.12.16" data-size="A5(21 x 14.8cm)">
+      <img src="images/drawings/2026/drawing-2026-19.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.12.16" data-size="A5(21 x 14.8cm)">
+      <img src="images/drawings/2026/drawing-2026-20.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.12.17" data-size="색종이(15 x 15cm)">
+      <img src="images/drawings/2026/drawing-2026-21.jpg" alt="">
+    </div>
+    <div class="artwork" data-date="26.12.22" data-size="A5(21 x 14.8cm)">
+      <img src="images/drawings/2026/drawing-2026-22.jpg" alt="">
+    </div>
+  </div>
+</section>
+
 
    <section class="year-section" id="year-2025">
     <div class="gallery">
 
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-01.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-02.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-03.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-04.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-05.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-06.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-07.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-08.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-09.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-10.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-11.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-12.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-13.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-14.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-15.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-16.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-17.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-18.jpg" alt=""></div>
+      <div class="artwork" data-date="25.07.04" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-01.jpg" alt=""></div>
+      <div class="artwork" data-date="25.09.01" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-02.jpg" alt=""></div>
+      <div class="artwork" data-date="25.08.07" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-03.jpg" alt=""></div>
+      <div class="artwork" data-date="25.08.13" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-04.jpg" alt=""></div>
+      <div class="artwork" data-date="25.08.23" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-05.jpg" alt=""></div>
+      <div class="artwork" data-date="25.09.08" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-06.jpg" alt=""></div>
+      <div class="artwork" data-date="25.09.09" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-07.jpg" alt=""></div>
+      <div class="artwork" data-date="25.10.03" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-08.jpg" alt=""></div>
+      <div class="artwork" data-date="25.10.13" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-09.jpg" alt=""></div>
+       <div class="artwork">
+  <img src="images/drawings/2025/drawing-2025-10.jpg" alt="">
+</div>
+      <div class="artwork" data-date="25.09.27" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-11.jpg" alt=""></div>
+      <div class="artwork" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-12.jpg" alt=""></div>
+      <div class="artwork" data-date="25.10.28" data-size="A4 (21 x 29.7cm)"><img src="images/drawings/2025/drawing-2025-13.jpg" alt=""></div>
+      <div class="artwork" data-date="25.10.18" data-size="A4 (21 x 29.7cm)"><img src="images/drawings/2025/drawing-2025-14.jpg" alt=""></div>
+      <div class="artwork" data-date="25.09.28" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-15.jpg" alt=""></div>
+      <div class="artwork" data-date="25.09.16" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-16.jpg" alt=""></div>
+      <div class="artwork" data-date="25.10.21" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-17.jpg" alt=""></div>
+      <div class="artwork" data-size="B5 (18.2 x 25.7cm)"><img src="images/drawings/2025/drawing-2025-18.jpg" alt=""></div>
      <div style="flex-basis: 100%; height: 18px;"></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-19.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-20.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-21.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-22.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-23.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-24.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-25.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-26.jpg" alt=""></div>
-      <div class="artwork"><img src="images/drawings/2025/drawing-2025-27.jpg" alt=""></div>
+     <div class="artwork" data-date="25.10.29" data-size="B5 (25.7 x 18.2cm)"><img src="images/drawings/2025/drawing-2025-19.jpg" alt=""></div>
+     <div class="artwork" data-date="25.10.31" data-size="B5 (25.7 x 18.2cm)"><img src="images/drawings/2025/drawing-2025-20.jpg" alt=""></div>
+     <div class="artwork" data-date="25.11.01" data-size="B5 (25.7 x 18.2cm)"><img src="images/drawings/2025/drawing-2025-21.jpg" alt=""></div>
+     <div class="artwork" data-date="25.11.02" data-size="B5 (25.7 x 18.2cm)"><img src="images/drawings/2025/drawing-2025-22.jpg" alt=""></div>
+     <div class="artwork" data-size="B5 (25.7 x 18.2cm)"><img src="images/drawings/2025/drawing-2025-23.jpg" alt=""></div>
+     <div class="artwork" data-size="B5 (25.7 x 18.2cm)"><img src="images/drawings/2025/drawing-2025-24.jpg" alt=""></div>
+     <div class="artwork" data-date="25.11.08" data-size="B5 (25.7 x 18.2cm)"><img src="images/drawings/2025/drawing-2025-25.jpg" alt=""></div>
+     <div class="artwork" data-date="25.11.08" data-size="B5 (25.7 x 18.2cm)"><img src="images/drawings/2025/drawing-2025-26.jpg" alt=""></div>
+     <div class="artwork" data-size="B5 (25.7 x 18.2cm)"><img src="images/drawings/2025/drawing-2025-27.jpg" alt=""></div>
 
     </div>
   </section>
@@ -399,15 +406,16 @@ body {
   <div class="lightbox-content">
     <img id="lightbox-image" src="" alt="">
 
-    <div id="lightbox-info">
-      <div id="lightbox-date"></div>
-      <div id="lightbox-size"></div>
-    </div>
+   <div id="lightbox-info">
+  <span id="lightbox-date"></span>
+  <span id="lightbox-size"></span>
+</div>
   </div>
 
   <button id="lightbox-next">›</button>
   <button id="lightbox-close">×</button>
 </div>
+
 
 <script>
   function showYear(year) {
@@ -485,12 +493,15 @@ body {
 
     lightboxImage.src = selectedImage.src;
 
-    const date = selectedImage.dataset.date || '';
-    const size = selectedImage.dataset.size || '';
+    // 작품 바깥의 artwork 요소에서 날짜와 사이즈 가져오기
+    const artwork = selectedImage.closest('.artwork');
+
+    const date = artwork.dataset.date || '';
+    const size = artwork.dataset.size || '';
 
     document.getElementById('lightbox-date').textContent = date;
     document.getElementById('lightbox-date').style.display =
-      date ? 'block' : 'none';
+      date ? 'inline' : 'none';
 
     document.getElementById('lightbox-size').textContent = size;
 
@@ -537,6 +548,7 @@ body {
     }
   });
 </script>
+
 
 </body>
 </html>
