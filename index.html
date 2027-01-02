@@ -20,6 +20,26 @@
       overflow-y: scroll;
     }
 
+/* 메인 대표 이미지 */
+.home-image {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 60px 60px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home-image img {
+  display: block;
+  max-width: 55vw;
+  max-height: 58vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
     /* 작가 이름 */
     header {
       position: fixed;
@@ -102,12 +122,18 @@ nav a:hover {
   color: #222;
 }
 
-    /* 모바일 */
-    @media (max-width: 700px) {
-      body {
-        padding: 18px;
-      }
-    }
+
+/* 모바일 */
+@media (max-width: 700px) {
+  .home-image {
+    padding: 100px 24px 40px;
+  }
+
+  .home-image img {
+    max-width: 70vw;
+    max-height: 55vh;
+  }
+}
   </style>
 </head>
 
@@ -126,6 +152,9 @@ nav a:hover {
     <a href="./painting.html">Painting</a>
     <a href="./drawing.html">Drawing</a>
   </nav>
+  <main class="home-image">
+  <img src="images/drawings/2024/drawing-2024-03.jpg" alt="Drawing 2024">
+</main>
 
 </body>
 </html>
