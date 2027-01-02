@@ -17,6 +17,7 @@
       background: #fff;
       color: #222;
       font-family: "AppleMyungjo", serif;
+      overflow-y: scroll;
     }
 
     /* 작가 이름 */
@@ -24,7 +25,13 @@
       position: fixed;
       top: 28px;
       left: 28px;
-      z-index: 200;
+      right: 28px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      margin: 0;
     }
 
     .name-link {
@@ -32,6 +39,8 @@
       color: inherit;
       text-decoration: none;
       cursor: pointer;
+      position: relative;
+      z-index: 200;
     }
 
     .name-box {
@@ -41,103 +50,62 @@
       width: fit-content;
     }
 
-    .name-box h1,
-    .name-box p {
-      margin: 0;
-      padding: 0;
+    h1 {
       font-family: "AppleMyungjo", serif;
       font-size: 24px;
       font-weight: 400;
-      line-height: 0.8;
       letter-spacing: 0;
+      line-height: 0.8;
+      margin: 0;
+    }
+
+    header p {
+      font-family: "AppleMyungjo", serif;
+      font-size: 24px;
+      font-weight: 400;
+      font-synthesis: none;
+      letter-spacing: 0;
+      line-height: 0.8;
+      margin: 0;
+      color: #222;
     }
 
     /* 상단 메뉴 */
     nav {
-      position: fixed;
-      top: 28px;
-      right: 28px;
-      z-index: 100;
-      display: flex;
-      gap: 18px;
-      font-family: "AppleMyungjo", serif;
-      font-size: 13px;
-    }
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  left: auto;
+  z-index: 20;
+  margin: 0;
+  font-family: "AppleMyungjo", serif;
+  font-size: 17px;
+  text-align: right;
+}
 
-    nav a {
-      color: #999;
-      text-decoration: none;
-    }
+nav a {
+  color: #888;
+  text-decoration: none;
+  margin-right: 18px;
+  padding: 5px 4px;
+}
 
-    nav a:hover {
-      color: #222;
-    }
+nav a:last-child {
+  margin-right: 0;
+}
 
-    /* 메인 이미지 */
-    main {
-      margin-top: 125px;
-      width: 100%;
-    }
+nav a:visited {
+  color: #888;
+}
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(15, minmax(0, 1fr));
-      gap: 8px;
-      width: 100%;
-    }
+nav a:hover {
+  color: #222;
+}
 
-    .thumb-cell {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .thumb-cell img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-    }
-
-    @media (max-width: 1000px) {
-      .gallery {
-        grid-template-columns: repeat(10, minmax(0, 1fr));
-      }
-    }
-
+    /* 모바일 */
     @media (max-width: 700px) {
       body {
         padding: 18px;
-      }
-
-      header {
-        top: 18px;
-        left: 18px;
-      }
-
-      nav {
-        top: 18px;
-        right: 18px;
-        gap: 12px;
-      }
-
-      .gallery {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 5px;
-      }
-
-      main {
-        margin-top: 105px;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .gallery {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
   </style>
@@ -145,7 +113,6 @@
 
 <body>
 
-  <!-- 작가 이름: 누르면 메인 화면 -->
   <header>
     <a href="./index.html" class="name-link">
       <div class="name-box">
@@ -155,65 +122,10 @@
     </a>
   </header>
 
-  <!-- 메뉴: 각 페이지로 바로 이동 -->
   <nav>
-    <a href="./painting.html">PAINTING</a>
-    <a href="./drawing.html">DRAWING</a>
+    <a href="./painting.html">Painting</a>
+    <a href="./drawing.html">Drawing</a>
   </nav>
-
-  <main>
-    <div class="gallery" id="gallery"></div>
-  </main>
-
-  <script>
-    const images = [];
-
-    // Painting 2026
-    for (let i = 1; i <= 8; i++) {
-      images.push(`images/work-${String(i).padStart(2, "0")}.jpg`);
-    }
-
-    // Painting 2025
-    for (let i = 9; i <= 19; i++) {
-      images.push(`images/work-${String(i).padStart(2, "0")}.jpg`);
-    }
-
-    // Drawing 2026
-    for (let i = 1; i <= 22; i++) {
-      images.push(`images/drawings/2026/drawing-2026-${String(i).padStart(2, "0")}.jpg`);
-    }
-
-    // Drawing 2025
-    for (let i = 1; i <= 27; i++) {
-      images.push(`images/drawings/2025/drawing-2025-${String(i).padStart(2, "0")}.jpg`);
-    }
-
-    // Drawing 2024
-    for (let i = 1; i <= 51; i++) {
-      images.push(`images/drawings/2024/drawing-2024-${String(i).padStart(2, "0")}.jpg`);
-    }
-
-    // 이미지 무작위 섞기
-    for (let i = images.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [images[i], images[j]] = [images[j], images[i]];
-    }
-
-    // 이미지 배치
-    const gallery = document.getElementById("gallery");
-
-    images.forEach(src => {
-      const cell = document.createElement("div");
-      cell.className = "thumb-cell";
-
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = "";
-
-      cell.appendChild(img);
-      gallery.appendChild(cell);
-    });
-  </script>
 
 </body>
 </html>
